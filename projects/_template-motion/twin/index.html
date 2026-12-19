@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, initial-scale=1.0" />
+    <title>Motion Template Transparent Glass Twin</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        background: transparent;
+        font-family: -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+        color: #f3f6fc;
+      }
+      .stage {
+        width: 1440px;
+        height: 900px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pill {
+        width: 920px;
+        height: 156px;
+        border-radius: 78px;
+        background: rgba(20, 28, 48, 0.84);
+        border: 2px solid rgba(210, 228, 255, 0.34);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 38px 0 60px;
+        font-size: 34px;
+      }
+      .send {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: #fff;
+        color: #0c1220;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="pill">
+        <span id="prompt">@agent ship release checks...</span>
+        <span class="send">↑</span>
+      </div>
+    </div>
+    <script>
+      window.setDemoTime = function setDemoTime(t) {
+        const text = '@agent ship release checks for Friday...';
+        const n = Math.min(text.length, Math.max(4, Math.floor(t * 14)));
+        document.getElementById('prompt').textContent = text.slice(0, n);
+      };
+      window.setDemoTime(8.1);
+    </script>
+  </body>
+</html>
