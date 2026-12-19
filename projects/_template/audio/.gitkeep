@@ -1,0 +1,2 @@
+# Place external music or SFX files (.mp3, .wav, .ogg) for this project here
+# and reference them in `audio.ts` via `externalClips: [{ src: '/projects/<slug>/audio/track.mp3', ... }]`.

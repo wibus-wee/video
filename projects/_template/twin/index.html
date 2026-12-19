@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, initial-scale=1.0" />
+    <title>UI Twin Starter Template</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        background: #0d0e11;
+        color: #f2f4f8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        -webkit-font-smoothing: antialiased;
+      }
+      .shell {
+        width: 1440px;
+        height: 900px;
+        display: flex;
+        flex-direction: column;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .topbar {
+        height: 46px;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #14161b;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        color: #7c8294;
+      }
+      .time {
+        color: #ff5a36;
+      }
+      .body {
+        flex: 1;
+        padding: 96px 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .hero-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .macro-zone {
+        margin-left: 200px;
+        padding: 28px 36px;
+        border: 1px solid rgba(255, 90, 54, 0.4);
+        background: rgba(19, 21, 27, 0.9);
+      }
+      .macro-label {
+        font-size: 13px;
+        color: #8b91a0;
+        margin-bottom: 18px;
+      }
+      .prompt-line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 40px;
+        font-weight: 600;
+      }
+      .cursor {
+        display: inline-block;
+        width: 4px;
+        height: 42px;
+        background: #ff5a36;
+      }
+      .swatches {
+        display: flex;
+        gap: 14px;
+      }
+      .swatch {
+        width: 46px;
+        height: 46px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+      .card {
+        background: #13151b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 4px solid var(--accent);
+        padding: 24px;
+        min-height: 230px;
+      }
+      .card h2 {
+        font-size: 18px;
+        margin-bottom: 20px;
+      }
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .bar.active {
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="topbar">
+        <span>UI TWIN STARTER · 1440 × 900 PT · REPLACE WITH YOUR PRODUCT UI</span>
+        <span class="time" id="clock">T = 0.00S</span>
+      </div>
+      <div class="body">
+        <div class="hero-row">
+          <div class="macro-zone">
+            <div class="macro-label">MACRO TARGET · SUBPIXEL &amp; CURSOR ZONE</div>
+            <div class="prompt-line">
+              <span>&gt;_</span>
+              <span class="cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="swatches">
+            <div class="swatch" style="background: #ffffff"></div>
+            <div class="swatch" style="background: #ff5a36"></div>
+            <div class="swatch" style="background: #f59e0b"></div>
+            <div class="swatch" style="background: #10b981"></div>
+            <div class="swatch" style="background: #3b82f6"></div>
+            <div class="swatch" style="background: #a855f7"></div>
+          </div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </div>
+
+    <script>
+      const cardDefs = [
+        { title: '01 · TIMELINE', accent: '#ff5a36' },
+        { title: '02 · SHADER & DOF', accent: '#6cb6ff' },
+        { title: '03 · WEB AUDIO', accent: '#a78bfa' },
+      ];
+
+      /**
+       * Deterministic UI twin hook invoked by `scripts/capture-twin.mjs`.
+       * Every visual change must be a pure function of `t` (seconds).
+       */
+      window.setDemoTime = function setDemoTime(t) {
+        document.getElementById('clock').textContent = `T = ${Number(t).toFixed(2)}S`;
+        const activeLines = t >= 11 ? 5 : 2;
+        const container = document.getElementById('cards');
+        container.innerHTML = cardDefs
+          .map((def, ci) => {
+            const bars = Array.from({ length: activeLines }, (_, i) => {
+              const w = 130 + ((i * 71 + ci * 43 + Math.floor(t * 10)) % 170);
+              const cls = i === activeLines - 1 ? 'bar active' : 'bar';
+              return `<div class="${cls}" style="width:${w}px"></div>`;
+            }).join('');
+            return `<div class="card" style="--accent:${def.accent}"><h2>${def.title}</h2><div class="bars">${bars}</div></div>`;
+          })
+          .join('');
+      };
+
+      window.setDemoTime(0);
+    </script>
+  </body>
+</html>
